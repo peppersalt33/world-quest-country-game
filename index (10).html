@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091522">
+<title>WORLD QUEST — Guess the Country</title>
+<style>
+:root{--bg:#081522;--panel:#102338;--panel2:#142c42;--line:#28445b;--gold:#f2c66d;--mint:#78d6bd;--text:#f4f2eb;--muted:#a9bac8;--red:#f28c85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23445b 0,#0c1d2d 40%,#07121e 78%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:13px 17px;font-weight:700;transition:.15s}button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--gold);color:#1b2430}.secondary{background:#203b52;color:var(--text);border:1px solid #3b5870}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.danger{background:#522e36;color:#ffe4e0}
+.wrap{width:min(1040px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}
+.brand{display:flex;gap:12px;align-items:center}.globe{font-size:28px}.brand strong{letter-spacing:3px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+.pill{border:1px solid #466076;border-radius:99px;color:var(--mint);padding:7px 12px;font-size:12px}
+.hero{text-align:center;padding:45px 10px 30px}.eyebrow{color:var(--gold);letter-spacing:4px;font-weight:700;font-size:11px}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,8vw,76px);font-weight:400;letter-spacing:1px;margin:12px 0 8px}.hero h1 span{color:var(--gold);font-style:italic}.hero p{color:var(--muted);max-width:600px;line-height:1.6;margin:0 auto}
+.card{background:linear-gradient(145deg,#142b40ed,#0e2031f2);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 60px #0003}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mode{padding:20px;border:1px solid var(--line);border-radius:17px;background:#0c1d2d;min-height:145px;display:flex;flex-direction:column;gap:8px}.mode .ico{font-size:25px}.mode h3{margin:0;font-size:18px}.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.mode button{margin-top:auto;align-self:flex-start}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}input,select{width:100%;background:#091827;border:1px solid #38536a;color:var(--text);border-radius:12px;padding:14px;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.field{margin:13px 0}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.hidden{display:none!important}.section-title{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:0 0 16px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.55;color:var(--muted)}
+.notice{padding:12px 14px;border-radius:12px;background:#0b1b2a;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.5;margin-top:14px}
+.status{color:var(--mint);font-size:12px;min-height:18px;margin-top:8px}.error{color:var(--red)}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.roundtag{color:var(--gold);font-size:12px;letter-spacing:1px}.scorebar{display:flex;gap:10px;flex-wrap:wrap}.score{background:#0a1b2b;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:12px;color:var(--muted)}.score b{color:var(--text);font-size:15px;display:block;margin-top:3px}
+.cluebox{border:1px solid #38536a;background:linear-gradient(140deg,#1b3b50,#10283b);border-radius:18px;padding:22px;margin:18px 0}.cluehead{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px;letter-spacing:1px}.cluetext{font-family:Georgia,serif;font-size:clamp(19px,3vw,26px);line-height:1.45;margin:20px 0 8px}.cluefoot{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.feedback{min-height:24px;margin:12px 0;font-weight:700}.correct{color:var(--mint)}.wrong{color:var(--red)}
+.leader{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff12}.leader:last-child{border:0}.rank{color:var(--gold);width:28px}.playername{flex:1}.points{font-weight:700;color:var(--mint)}
+footer{text-align:center;color:#8095a6;font-size:12px;padding:34px 10px 24px}footer b{color:var(--gold)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding-top:34px}.card{padding:18px}.row{flex-direction:column}.gamehead{align-items:flex-start;flex-direction:column}.actions button{min-width:100%}.top{padding:16px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><span class="globe">🌐</span><div><strong>WORLD QUEST</strong><small>THE GLOBAL GUESSING GAME</small></div></div>
+ <span class="pill">15 COUNTRIES · 1 CHAMPION</span>
+</header>
+<section class="hero">
+ <div class="eyebrow">HOW WELL DO YOU KNOW THE WORLD?</div>
+ <h1>GUESS THE <span>COUNTRY</span></h1>
+ <p>Five clues. One mystery country. Guess early to score big. Play solo or challenge friends from anywhere.</p>
+</section>
+
+<main>
+<section id="home" class="card">
+ <h2 class="section-title">Choose your adventure</h2>
+ <div class="grid">
+  <div class="mode"><div class="ico">🧭</div><h3>Solo expedition</h3><p>15 mystery countries. Reveal clues at your own pace and beat your personal best.</p><button class="primary" onclick="startSolo()">Play solo</button></div>
+  <div class="mode"><div class="ico">🌍</div><h3>Multiplayer challenge</h3><p>Create a room and invite friends. Everyone plays the same 15 countries live.</p><button class="primary" onclick="showMulti()">Play with friends</button></div>
+ </div>
+ <div id="multi" class="hidden" style="margin-top:22px">
+  <h3 style="margin:0 0 12px">Multiplayer lobby</h3>
+  <div class="grid">
+   <div class="mode"><h3>Create a room</h3><div class="field"><label>Your name</label><input id="hostName" maxlength="18" placeholder="Enter your name"></div><button class="primary" onclick="createRoom()">Create room</button></div>
+   <div class="mode"><h3>Join a room</h3><div class="field"><label>Your name</label><input id="joinName" maxlength="18" placeholder="Enter your name"></div><div class="field"><label>6-character room code</label><input id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase"></div><button class="secondary" onclick="joinRoom()">Join room</button></div>
+  </div>
+  <div id="firebaseStatus" class="status"></div>
+  <div class="notice">Multiplayer needs a separate Firebase project. Add its web configuration in the setup section of the downloaded README. Solo mode works without Firebase.</div>
+ </div>
+</section>
+
+<section id="lobby" class="card hidden">
+ <div class="gamehead"><div><div class="roundtag">PRIVATE GAME ROOM</div><h2 class="section-title" style="margin:5px 0">Ready to explore?</h2></div><div class="pill">ROOM <b id="roomCodeLabel"></b></div></div>
+ <p class="muted">Share this code or the invite link with your friends.</p>
+ <div class="row"><input id="shareLink" readonly><button class="secondary" onclick="copyInvite()">Copy invite</button></div>
+ <h3>Players <span id="playerCount" class="muted"></span></h3><div id="lobbyPlayers"></div>
+ <div class="actions"><button id="startMultiBtn" class="primary" onclick="beginMultiplayer()">Start 15-round game</button><button class="ghost" onclick="leaveRoom()">Leave room</button></div>
+ <div id="lobbyStatus" class="status"></div>
+</section>
+
+<section id="game" class="card hidden">
+ <div class="gamehead">
+  <div><div id="roundLabel" class="roundtag">ROUND 1 OF 15</div><h2 class="section-title" style="margin:5px 0">Where in the world?</h2></div>
+  <div id="scorebar" class="scorebar"></div>
+ </div>
+ <div class="cluebox">
+  <div class="cluehead"><span id="clueLabel">CLUE 1 OF 5</span><span id="pointsLabel">15 POINTS</span></div>
+  <div id="clueText" class="cluetext"></div>
+  <div class="cluefoot">Think carefully. Each extra clue reduces the points available.</div>
+ </div>
+ <div class="field"><label>Your country guess</label><input id="guessInput" placeholder="Type a country..." autocomplete="off" onkeydown="if(event.key==='Enter')submitGuess()"></div>
+ <div class="actions"><button class="primary" id="guessBtn" onclick="submitGuess()">Submit guess</button><button class="secondary" id="nextClueBtn" onclick="revealClue()">Reveal next clue</button><button class="ghost" id="skipCountryBtn" onclick="skipCountry()">Reveal answer & skip</button><button class="ghost hidden" id="nextRoundBtn" onclick="nextRound()">Next country →</button></div>
+ <div id="feedback" class="feedback"></div>
+ <div id="roundResult" class="notice hidden"></div>
+ <div id="multiProgress" class="small"></div>
+</section>
+
+<section id="results" class="card hidden">
+ <div class="eyebrow">THE EXPEDITION IS COMPLETE</div><h2 class="section-title" style="font-size:38px;margin-top:8px">Final standings</h2>
+ <div id="winnerText" class="cluetext"></div>
+ <div id="finalLeaders"></div>
+ <div class="actions"><button class="primary" onclick="resetGame()">Play again</button><button class="secondary" onclick="showHome()">Home</button></div>
+</section>
+</main>
+<footer>WORLD QUEST · EXPLORE THE WORLD, ONE CLUE AT A TIME</footer>
+</div>
+
+<script>
+/* Curated country pack: 40 countries, 5 progressive factual clues each. */
+const COUNTRIES = [
+{n:"Japan",a:["This island nation lies in the Pacific Ocean, east of the Korean Peninsula.","It is made up of thousands of islands, with four main islands forming most of its land area.","Its traditional arts include kabuki theatre, origami and tea ceremony.","Mount Fuji is its highest mountain and a celebrated national symbol.","Its capital is Tokyo."]},
+{n:"Egypt",a:["This country connects northeast Africa with the Middle East through the Sinai Peninsula.","The Nile River has shaped its agriculture and settlement for thousands of years.","Ancient rulers here built monumental tombs and temples along the river valley.","The Great Pyramid of Giza stands near its largest city.","Its capital is Cairo."]},
+{n:"Brazil",a:["This is the largest country in South America by area.","Much of the Amazon rainforest lies within its borders.","It is famous for samba, Carnival and a globally successful football tradition.","The Christ the Redeemer statue overlooks Rio de Janeiro.","Its capital is Brasília."]},
+{n:"Canada",a:["This country occupies much of the northern part of North America.","It has the world's longest coastline and borders three oceans.","Its national symbols include the maple leaf and the beaver.","French and English are its two official federal languages.","Its capital is Ottawa."]},
+{n:"Australia",a:["This country is both a sovereign nation and a continent-sized landmass.","Its wildlife includes kangaroos, koalas and the platypus.","The Great Barrier Reef lies off its northeastern coast.","The Sydney Opera House is one of its best-known landmarks.","Its capital is Canberra."]},
+{n:"India",a:["This country occupies a large peninsula in South Asia.","The Himalayas form much of its northern boundary.","It is the birthplace of several major religions, including Hinduism, Buddhism, Jainism and Sikhism.","The Taj Mahal stands in the city of Agra.","Its capital is New Delhi."]},
+{n:"France",a:["This country is in Western Europe and has coastlines on both the Atlantic and Mediterranean.","It is one of the world's most visited destinations and is known for cuisine and fashion.","The Louvre is home to the Mona Lisa.","The Eiffel Tower stands in its capital city.","Its capital is Paris."]},
+{n:"Italy",a:["This country extends into the Mediterranean Sea in the shape of a boot.","It surrounds two independent states: Vatican City and San Marino.","Its historic cities include Venice, Florence and Rome.","The Colosseum is a landmark of its capital.","Its capital is Rome."]},
+{n:"Mexico",a:["This country lies between the United States and Central America.","Its territory includes deserts, mountains, tropical forests and long coastlines.","Ancient Maya and Aztec civilisations flourished in this region.","Its cuisine includes tacos, tamales and mole.","Its capital is Mexico City."]},
+{n:"South Africa",a:["This country occupies the southern tip of the African continent.","It has coastlines on both the Atlantic and Indian Oceans.","It has 11 official languages and three capital cities serving different branches of government.","Table Mountain overlooks Cape Town.","Its executive capital is Pretoria."]},
+{n:"Greece",a:["This southeastern European country includes a large mainland and thousands of islands.","It is often described as a birthplace of democracy and classical Western philosophy.","The ancient site of Olympia gave its name to the Olympic Games.","The Acropolis overlooks its capital.","Its capital is Athens."]},
+{n:"Thailand",a:["This country is in mainland Southeast Asia.","It was historically known as Siam and was never formally colonised by a European power.","Its cuisine is known for balancing sweet, sour, salty and spicy flavours.","The Chao Phraya River flows through its capital.","Its capital is Bangkok."]},
+{n:"Norway",a:["This country occupies the western part of the Scandinavian Peninsula.","Its coastline is famous for deep glacial inlets called fjords.","The midnight sun can be seen in its far north during summer.","Oslo is its political and cultural centre.","Its capital is Oslo."]},
+{n:"Turkey",a:["This country spans southeastern Europe and western Asia.","The Bosporus Strait separates its European and Asian sides.","Its history includes the Byzantine and Ottoman empires.","The Hagia Sophia is one of the best-known landmarks in its largest city.","Its capital is Ankara."]},
+{n:"Argentina",a:["This country stretches along the southern part of South America.","The Andes form its western border, while the Pampas are known for fertile grasslands.","Tango music and dance developed in its Río de la Plata region.","The country is famous for its beef and football culture.","Its capital is Buenos Aires."]},
+{n:"Iceland",a:["This island country sits in the North Atlantic, near the Arctic Circle.","It is known for volcanoes, glaciers, geysers and geothermal energy.","The Mid-Atlantic Ridge passes through the island.","The Blue Lagoon is a famous geothermal spa.","Its capital is Reykjavík."]},
+{n:"Kenya",a:["This country lies in East Africa and is crossed by the Equator.","The Great Rift Valley runs through its landscape.","It is known for wildlife reserves and long-distance runners.","The Maasai Mara is a renowned safari destination.","Its capital is Nairobi."]},
+{n:"Spain",a:["This country occupies most of the Iberian Peninsula in southwestern Europe.","Its regional cultures include Catalan, Basque and Galician traditions.","Flamenco is strongly associated with its southern region of Andalusia.","The Sagrada Família is a famous landmark in Barcelona.","Its capital is Madrid."]},
+{n:"South Korea",a:["This country occupies the southern half of the Korean Peninsula.","It is a global leader in electronics, shipbuilding and popular culture.","K-pop and Korean dramas have audiences around the world.","The ancient Gyeongbokgung Palace is in its capital.","Its capital is Seoul."]},
+{n:"New Zealand",a:["This country is in the southwestern Pacific Ocean, southeast of Australia.","It consists mainly of the North Island and South Island.","Māori culture is central to its national identity.","Its landscapes were used extensively in filming The Lord of the Rings.","Its capital is Wellington."]},
+{n:"Peru",a:["This country lies on the western side of South America along the Pacific Ocean.","The Andes run through it, and the Amazon River system begins in its highlands.","The Inca civilisation built an extensive empire in this region.","Machu Picchu is one of its most famous archaeological sites.","Its capital is Lima."]},
+{n:"Switzerland",a:["This landlocked country sits in central Europe.","It is known for Alpine landscapes, neutrality and a high standard of living.","It has four national languages: German, French, Italian and Romansh.","The city of Geneva hosts many international organisations.","Its de facto capital is Bern."]},
+{n:"Morocco",a:["This country is in northwest Africa, with coastlines on the Atlantic and Mediterranean.","The Atlas Mountains cross its interior.","Its cities are known for historic medinas, souks and distinctive architecture.","The city of Marrakech is a major cultural destination.","Its capital is Rabat."]},
+{n:"Vietnam",a:["This country lies on the eastern edge of mainland Southeast Asia.","Its long, narrow shape follows the South China Sea.","Ha Long Bay is known for limestone islands rising from emerald water.","Pho and bánh mì are internationally recognised foods associated with it.","Its capital is Hanoi."]},
+{n:"Germany",a:["This country is in central Europe and borders nine other nations.","It is known for engineering, classical music and a strong manufacturing sector.","The Berlin Wall once divided its largest city during the Cold War.","The Brandenburg Gate is a landmark in its capital.","Its capital is Berlin."]},
+{n:"Indonesia",a:["This country is a vast archipelago in Southeast Asia and Oceania.","It consists of more than 17,000 islands.","It has the world's largest Muslim population.","The Borobudur temple complex is on the island of Java.","Its capital is Jakarta."]},
+{n:"Portugal",a:["This country occupies the western edge of the Iberian Peninsula.","Its sailors played a major role in the Age of Discoveries.","Port wine takes its name from a city in its north.","The Belém Tower stands beside the Tagus River in its capital.","Its capital is Lisbon."]},
+{n:"Saudi Arabia",a:["This country occupies most of the Arabian Peninsula.","It contains vast desert landscapes, including the Rub' al Khali.","The two holiest cities in Islam are located within its borders.","The modern city of Jeddah is a gateway for many pilgrims.","Its capital is Riyadh."]},
+{n:"Singapore",a:["This country is a city-state at the southern tip of the Malay Peninsula.","It is a major global port and financial centre.","Its four official languages include English, Malay, Mandarin and Tamil.","Gardens by the Bay is one of its modern attractions.","Its capital is Singapore."]},
+{n:"Netherlands",a:["This country in northwestern Europe is known for low-lying land and water management.","Much of its land is protected by dikes and reclaimed from the sea.","Cycling is a major part of everyday transport in its cities.","Canals, narrow houses and the Rijksmuseum are associated with its largest city.","Its capital is Amsterdam."]},
+{n:"Chile",a:["This country is a long, narrow strip along the western edge of South America.","The Atacama Desert in its north is one of the driest places on Earth.","Its territory includes part of Patagonia and Easter Island.","The Andes form its eastern border.","Its capital is Santiago."]},
+{n:"Nigeria",a:["This country is in West Africa and has a coastline on the Gulf of Guinea.","It is Africa's most populous country.","Nollywood is one of the world's largest film industries by output.","Lagos is its largest city and a major economic hub.","Its capital is Abuja."]},
+{n:"Ireland",a:["This island nation lies to the west of Great Britain.","Its landscapes include green pastures, rugged cliffs and ancient stone sites.","The shamrock is a widely recognised national symbol.","The River Liffey flows through its capital.","Its capital is Dublin."]},
+{n:"United Arab Emirates",a:["This federation of seven emirates is on the southeastern Arabian Peninsula.","It transformed rapidly through trade, energy and investment.","The world's tallest building, the Burj Khalifa, is in Dubai.","Abu Dhabi is the largest emirate by area.","Its capital is Abu Dhabi."]},
+{n:"China",a:["This country in East Asia is one of the world's largest by population and area.","The Yangtze and Yellow rivers are central to its history.","The Great Wall stretches across its northern regions.","The Forbidden City is in its capital.","Its capital is Beijing."]},
+{n:"United Kingdom",a:["This sovereign state is made up of four constituent countries.","It lies off the northwestern coast of mainland Europe.","Its parliamentary traditions and language have influenced many countries.","Big Ben and the Houses of Parliament stand beside the River Thames.","Its capital is London."]},
+{n:"Colombia",a:["This country is in the northwest of South America and has both Caribbean and Pacific coastlines.","It is one of the world's leading coffee-producing countries.","Its landscapes include Andes mountains, Amazon rainforest and Caribbean beaches.","The walled historic centre of Cartagena is a major attraction.","Its capital is Bogotá."]},
+{n:"Tanzania",a:["This East African country borders the Indian Ocean.","Africa's highest mountain is located within its borders.","The Serengeti is famous for the annual wildebeest migration.","Zanzibar is a semi-autonomous archipelago associated with this country.","Its capital is Dodoma."]},
+{n:"Finland",a:["This Nordic country lies between Sweden and Russia.","It is known for forests, lakes, saunas and the northern lights.","It regularly ranks highly in international measures of education and well-being.","Helsinki sits on the shore of the Gulf of Finland.","Its capital is Helsinki."]},
+{n:"Pakistan",a:["This country is in South Asia and has a coastline along the Arabian Sea.","The Indus River system is central to its agriculture and history.","The Karakoram range includes some of the world's highest peaks.","The Badshahi Mosque is a landmark of Lahore.","Its capital is Islamabad."]}
+];
+
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").trim();
+const aliases={"united states":"United States of America","usa":"United States of America","us":"United States of America","uae":"United Arab Emirates","uk":"United Kingdom","republic of korea":"South Korea","korea":"South Korea","russian federation":"Russia","czech republic":"Czechia","holland":"Netherlands"};
+let solo=false, roundSet=[], round=0, clue=0, answered=false, soloScore=0, localDone=[], fb=null, db=null, auth=null, uid=null, roomId=null, roomUnsub=null, isHost=false, currentRoom=null, playerName="", playerId="";
+const $=id=>document.getElementById(id);
+function show(id){["home","lobby","game","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function sampleCountries(){return shuffle(COUNTRIES).slice(0,15)}
+function startSolo(){solo=true;roundSet=sampleCountries();round=0;clue=1;answered=false;soloScore=0;localDone=[];show("game");renderSolo()}
+function renderSolo(){
+ const c=roundSet[round];$("roundLabel").textContent=`ROUND ${round+1} OF 15`;$("scorebar").innerHTML=`<div class="score">YOUR SCORE<b>${soloScore}</b></div>`;
+ $("clueLabel").textContent=`CLUE ${clue} OF 5`;$("pointsLabel").textContent=`${[15,12,9,6,3][clue-1]} POINTS`;$("clueText").textContent=c.a[clue-1];
+ $("guessInput").value="";$("guessInput").disabled=answered;$("guessBtn").disabled=answered;$("nextClueBtn").disabled=clue>=5||answered;$("nextClueBtn").classList.remove("hidden");$("nextRoundBtn").classList.add("hidden");
+ $("feedback").textContent="";$("roundResult").classList.add("hidden");$("multiProgress").textContent="Solo expedition · 15 countries";
+}
+function checkAnswer(guess,country){let n=norm(guess);let target=norm(country);return n===target || (aliases[n]&&norm(aliases[n])===target)}
+function submitGuess(){
+ if(solo){if(answered)return;let g=$("guessInput").value.trim();if(!g)return;let c=roundSet[round];if(checkAnswer(g,c.n)){let pts=[15,12,9,6,3][clue-1];soloScore+=pts;answered=true;$("feedback").textContent=`Correct! ${c.n} — +${pts} points.`;$("feedback").className="feedback correct";$("roundResult").textContent=`You identified ${c.n} using clue ${clue}.`;showRoundEnd();}else{$("feedback").textContent="Not quite. Try another answer, or reveal the next clue.";$("feedback").className="feedback wrong";}return;}
+ submitMultiGuess();
+}
+function skipCountry(){
+ if(solo){
+   if(answered)return;
+   const c=roundSet[round];answered=true;
+   $("feedback").textContent=`Country revealed: ${c.n}. No points this round.`;
+   $("feedback").className="feedback wrong";
+   $("roundResult").textContent=`The answer was ${c.n}.`;
+   showRoundEnd();
+ }else if(isHost){
+   skipMultiRound();
+ }
+}
+function showRoundEnd(){$("skipCountryBtn").classList.add("hidden");$("guessInput").disabled=true;$("guessBtn").disabled=true;$("nextClueBtn").classList.add("hidden");$("nextRoundBtn").classList.remove("hidden");$("roundResult").classList.remove("hidden");$("scorebar").innerHTML=`<div class="score">YOUR SCORE<b>${soloScore}</b></div>`}
+function revealClue(){if(solo){if(clue<5&&!answered){clue++;renderSolo();return;}return;}revealMultiClue()}
+function nextRound(){if(solo){round++;if(round>=15){showSoloResults();return;}clue=1;answered=false;renderSolo();}else advanceMultiRound()}
+function showSoloResults(){show("results");$("winnerText").textContent=`You scored ${soloScore} points out of 225.`;$("finalLeaders").innerHTML=`<div class="leader"><span class="rank">1</span><span class="playername">Your expedition</span><span class="points">${soloScore} pts</span></div>`}
+function resetGame(){showHome()}
+function showHome(){if(roomUnsub){roomUnsub();roomUnsub=null;}roomId=null;currentRoom=null;solo=false;show("home")}
+function showMulti(){$("multi").classList.remove("hidden");$("hostName").focus()}
+function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+async function loadFirebase(){
+ if(fb)return true;
+ if(!window.firebase){$("firebaseStatus").textContent="Firebase SDK is not loaded.";return false;}
+ if(!window.WQ_FIREBASE_CONFIG || !window.WQ_FIREBASE_CONFIG.apiKey){$("firebaseStatus").textContent="Add your new Firebase config in index.html to enable multiplayer.";return false;}
+ try{fb=firebase.initializeApp(window.WQ_FIREBASE_CONFIG,"worldQuest");auth=firebase.auth(fb);db=firebase.firestore(fb);const cred=await auth.signInAnonymously();uid=cred.user.uid;return true;}
+ catch(e){$("firebaseStatus").textContent=e.message;return false;}
+}
+async function createRoom(){
+ playerName=$("hostName").value.trim();if(!playerName){$("firebaseStatus").textContent="Enter your name first.";return;}
+ if(!await loadFirebase())return;
+ isHost=true;playerId=uid;roomId=randomCode();roundSet=sampleCountries();
+ const players={};players[uid]={name:playerName,score:0,joinedAt:Date.now()};
+ const data={code:roomId,hostUid:uid,players,status:"lobby",roundSet:roundSet.map(x=>x.n),round:0,clue:1,answered:{},createdAt:Date.now()};
+ try{await db.collection("rooms").doc(roomId).set(data);watchRoom();}catch(e){$("firebaseStatus").textContent=e.message;}
+}
+async function joinRoom(){
+ playerName=$("joinName").value.trim();roomId=$("joinCode").value.trim().toUpperCase();if(!playerName||roomId.length!==6){$("firebaseStatus").textContent="Enter your name and a 6-character room code.";return;}
+ if(!await loadFirebase())return;isHost=false;playerId=uid;
+ const ref=db.collection("rooms").doc(roomId);
+ try{await db.runTransaction(async tx=>{const snap=await tx.get(ref);if(!snap.exists)throw Error("Room not found.");const d=snap.data();if(d.status!=="lobby")throw Error("This game has already started.");if(Object.keys(d.players||{}).length>=8)throw Error("Room is full (maximum 8 players).");if(d.players[uid])return;tx.update(ref,{[`players.${uid}`]:{name:playerName,score:0,joinedAt:Date.now()}});});watchRoom();}
+ catch(e){$("firebaseStatus").textContent=e.message;}
+}
+function watchRoom(){
+ if(roomUnsub)roomUnsub();
+ const ref=db.collection("rooms").doc(roomId);
+ roomUnsub=ref.onSnapshot(snap=>{if(!snap.exists){$("lobbyStatus").textContent="Room no longer exists.";return;}currentRoom=snap.data();if(currentRoom.status==="lobby")renderLobby();else if(currentRoom.status==="playing")renderMultiGame();else if(currentRoom.status==="finished")renderMultiResults();});
+}
+function renderLobby(){
+ show("lobby");$("roomCodeLabel").textContent=roomId;$("shareLink").value=location.origin+location.pathname+"?room="+roomId;
+ const entries=Object.entries(currentRoom.players||{});$("playerCount").textContent=`(${entries.length}/8)`;
+ $("lobbyPlayers").innerHTML=entries.map(([id,p],i)=>`<div class="leader"><span class="rank">${i+1}</span><span class="playername">${escapeHtml(p.name)} ${id===currentRoom.hostUid?"· HOST":""}</span><span class="points">READY</span></div>`).join("");
+ $("startMultiBtn").disabled=!isHost||entries.length<1;$("startMultiBtn").textContent=isHost?"Start 15-round game":"Waiting for host…";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function copyInvite(){try{await navigator.clipboard.writeText($("shareLink").value);$("lobbyStatus").textContent="Invite link copied!";}catch(e){$("lobbyStatus").textContent="Copy the room code: "+roomId;}}
+async function beginMultiplayer(){
+ if(!isHost||!currentRoom)return;
+ const names=roundSet.map(x=>x.n);
+ await db.collection("rooms").doc(roomId).update({status:"playing",roundSet:names,round:0,clue:1,answered:{},roundWinners:{},startedAt:Date.now()});
+}
+function currentCountry(){return COUNTRIES.find(c=>c.n===currentRoom.roundSet[currentRoom.round])}
+function renderMultiGame(){
+ show("game");const c=currentCountry();if(!c)return;
+ const players=Object.entries(currentRoom.players||{}).sort((a,b)=>b[1].score-a[1].score);
+ $("roundLabel").textContent=`ROUND ${currentRoom.round+1} OF 15`;$("scorebar").innerHTML=players.map(([id,p])=>`<div class="score">${escapeHtml(p.name)}<b>${p.score} pts</b></div>`).join("");
+ $("clueLabel").textContent=`CLUE ${currentRoom.clue} OF 5`;$("pointsLabel").textContent=`${[15,12,9,6,3][currentRoom.clue-1]} POINTS`;$("clueText").textContent=c.a[currentRoom.clue-1];
+ const myAnswer=(currentRoom.answered||{})[uid];$("guessInput").disabled=!!myAnswer;$("guessBtn").disabled=!!myAnswer;$("guessInput").value="";
+ $("nextClueBtn").disabled=!isHost||currentRoom.clue>=5||!!myAnswer;$("nextRoundBtn").classList.add("hidden");$("nextClueBtn").classList.remove("hidden");
+ $("feedback").textContent=myAnswer?(myAnswer.correct?"You got it!":"Your guess has been recorded."): "Make your guess before the next clue is revealed.";
+ $("feedback").className="feedback "+(myAnswer&&myAnswer.correct?"correct":"");
+ $("multiProgress").textContent=`${Object.keys(currentRoom.answered||{}).length}/${Object.keys(currentRoom.players||{}).length} players have answered this round.`;
+ $("roundResult").classList.add("hidden");
+ if(Object.keys(currentRoom.answered||{}).length===Object.keys(currentRoom.players||{}).length){$("nextClueBtn").classList.add("hidden");if(isHost){$("nextRoundBtn").classList.remove("hidden");$("nextRoundBtn").textContent=currentRoom.clue<5?"Reveal next clue →":"Next country →";}}
+}
+async function submitMultiGuess(){
+ if(!currentRoom||!uid)return;const guess=$("guessInput").value.trim();if(!guess)return;
+ const ref=db.collection("rooms").doc(roomId);
+ try{await db.runTransaction(async tx=>{const snap=await tx.get(ref);const d=snap.data();if(d.answered&&d.answered[uid])return;
+ const country=COUNTRIES.find(c=>c.n===d.roundSet[d.round]);const ok=checkAnswer(guess,country.n);const pts=ok?[15,12,9,6,3][d.clue-1]:0;
+ const upd={...d.answered,[uid]:{guess,correct:ok,points:pts}};
+ const players={...d.players};if(ok)players[uid]={...players[uid],score:(players[uid].score||0)+pts};
+ tx.update(ref,{answered:upd,players});});
+ }catch(e){$("feedback").textContent=e.message;}
+}
+async function revealMultiClue(){
+ if(!isHost||!currentRoom)return;const ref=db.collection("rooms").doc(roomId);
+ if(currentRoom.clue<5){await ref.update({clue:currentRoom.clue+1,answered:{}});}
+}
+async function skipMultiRound(){
+ if(!isHost||!currentRoom)return;
+ const ref=db.collection("rooms").doc(roomId);
+ if(currentRoom.round>=14){await ref.update({status:"finished"});return;}
+ await ref.update({round:currentRoom.round+1,clue:1,answered:{}});
+}
+async function advanceMultiRound(){
+ if(!isHost||!currentRoom)return;const ref=db.collection("rooms").doc(roomId);
+ if(currentRoom.clue<5){await ref.update({clue:currentRoom.clue+1,answered:{}});return;}
+ if(currentRoom.round>=14){await ref.update({status:"finished"});return;}
+ await ref.update({round:currentRoom.round+1,clue:1,answered:{}});
+}
+function renderMultiResults(){
+ show("results");const players=Object.entries(currentRoom.players||{}).sort((a,b)=>b[1].score-a[1].score);
+ $("winnerText").textContent=players.length?`🏆 ${players[0][1].name} wins with ${players[0][1].score} points!`:"Game complete.";
+ $("finalLeaders").innerHTML=players.map(([id,p],i)=>`<div class="leader"><span class="rank">${i+1}</span><span class="playername">${escapeHtml(p.name)}</span><span class="points">${p.score} pts</span></div>`).join("");
+}
+async function leaveRoom(){if(roomUnsub){roomUnsub();roomUnsub=null;}showHome();}
+window.addEventListener("load",()=>{
+ const params=new URLSearchParams(location.search);const code=params.get("room");if(code){$("multi").classList.remove("hidden");$("joinCode").value=code.toUpperCase();$("joinName").focus();}
+});
+</script>
+<!-- Add Firebase config in this separate project before enabling multiplayer. -->
+<script>
+window.WQ_FIREBASE_CONFIG = {
+  apiKey: "PASTE_YOUR_NEW_PROJECT_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  appId: "PASTE_YOUR_WEB_APP_ID"
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</body>
+</html>
